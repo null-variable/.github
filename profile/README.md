@@ -33,6 +33,8 @@ null-variable is an open source organization that works the same way: we do not 
 | Project | What it is | Repositories | Status |
 |---|---|---|---|
 | **[Proxelo](#proxelo)** | Web server, reverse proxy and load balancer managed through an API and a web UI | [`proxelo`](https://github.com/null-variable/proxelo) · [`proxelo-proxy`](https://github.com/null-variable/proxelo-proxy) · [`proxelo-api`](https://github.com/null-variable/proxelo-api) | Early development |
+| **[Gridly](#gridly)** | Desktop database manager for schema browsing and query writing | [`gridly`](https://github.com/null-variable/gridly) | v0.1 |
+| **[React2AP](#react2ap)** | Build audio plugins (VST3, AU, CLAP) with a React UI | [`React2AP`](https://github.com/null-variable/React2AP) · [`React2AP-core`](https://github.com/null-variable/React2AP-core) | Preparing |
 
 More projects are on the way. Watch this organization or browse [all repositories](https://github.com/orgs/null-variable/repositories).
 
@@ -70,6 +72,29 @@ flowchart LR
 - **Built-in operations**: ACME issuance and renewal (HTTP-01, TLS-ALPN-01), round robin, least_conn and passive health, CEL route conditions, Prometheus metrics.
 
 </details>
+
+### Gridly
+
+Gridly is a desktop database manager built with Tauri 2 (Rust) and React. PostgreSQL is supported first; database differences stay inside a `Driver` trait, so a new driver needs no UI changes.
+
+| Repository | Language | Role |
+|---|---|---|
+| [`gridly`](https://github.com/null-variable/gridly) | Rust · TypeScript | Desktop app: `gridly-core` driver crate and React frontend |
+
+- **Schema tree**: databases, schemas, tables, views, materialized views, functions and sequences, down to columns, indexes and constraints.
+- **SQL editor**: CodeMirror with PostgreSQL highlighting and completion, run all or only the selection, multi-statement scripts and server notices.
+- **Large results**: server-side cursor fetches 100 rows at a time as you scroll; cancel a running query and keep the connection.
+- **Clear errors**: SQLSTATE, detail and hint, with the error position underlined in the editor.
+- **Safe credentials**: passwords live only in the OS keyring; query history stays in a local SQLite database.
+
+### React2AP
+
+React2AP (React To AudioPlugin) lets you write an audio plugin UI in React and ship it as VST3, Audio Unit or CLAP.
+
+| Repository | Language | Role |
+|---|---|---|
+| [`React2AP`](https://github.com/null-variable/React2AP) | TypeScript | JS SDK (`@react2ap/sdk`), CLI and templates |
+| [`React2AP-core`](https://github.com/null-variable/React2AP-core) | C++ | Engine: plugin formats, core DSP blocks and WebView bridge |
 
 ## Contributing
 

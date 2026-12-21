@@ -33,6 +33,8 @@ null-variable も同じです。ひとつの分野や技術スタックに縛ら
 | プロジェクト | 概要 | リポジトリ | 状態 |
 |---|---|---|---|
 | **[Proxelo](#proxelo)** | API と Web UI で管理する Web サーバー、リバースプロキシ、ロードバランサー | [`proxelo`](https://github.com/null-variable/proxelo) · [`proxelo-proxy`](https://github.com/null-variable/proxelo-proxy) · [`proxelo-api`](https://github.com/null-variable/proxelo-api) | 開発初期 |
+| **[Gridly](#gridly)** | スキーマの閲覧とクエリ作成を手軽にするデスクトップ DB マネージャー | [`gridly`](https://github.com/null-variable/gridly) | v0.1 |
+| **[React2AP](#react2ap)** | React の UI でオーディオプラグイン（VST3、AU、CLAP）を作るツール | [`React2AP`](https://github.com/null-variable/React2AP) · [`React2AP-core`](https://github.com/null-variable/React2AP-core) | 準備中 |
 
 今後も新しいプロジェクトを準備しています。この Organization を Watch するか、[すべてのリポジトリ](https://github.com/orgs/null-variable/repositories)をご覧ください。
 
@@ -56,6 +58,29 @@ nginx のルーティングの意味をそのまま引き継ぎ、設定ファ�
 - **運用機能を内蔵**：ACME による自動発行・更新（HTTP-01、TLS-ALPN-01）、round robin・least_conn・パッシブヘルスチェック、CEL によるルート条件、Prometheus メトリクス。
 
 </details>
+
+### Gridly
+
+Tauri 2（Rust）と React で作ったデスクトップ DB マネージャーです。最初に対応する DB は PostgreSQL で、DB ごとの違いは `Driver` トレイトの中に閉じ込めているため、新しいドライバーを追加しても画面側のコードは変わりません。
+
+| リポジトリ | 言語 | 役割 |
+|---|---|---|
+| [`gridly`](https://github.com/null-variable/gridly) | Rust · TypeScript | デスクトップアプリ：`gridly-core` ドライバークレートと React フロントエンド |
+
+- **スキーマツリー**：データベース、スキーマ、テーブル、ビュー、マテリアライズドビュー、関数、シーケンスから、カラム、インデックス、制約まで。
+- **SQL エディタ**：CodeMirror による PostgreSQL の構文ハイライトと補完、全体または選択範囲のみの実行、複数文スクリプトとサーバー通知の表示。
+- **大きな結果も軽快に**：サーバー側カーソルでスクロールに合わせて 100 行ずつ取得し、実行中のクエリをキャンセルしても接続を再利用します。
+- **わかりやすいエラー**：SQLSTATE、詳細、ヒントを表示し、エラー位置をエディタ上に下線で示します。
+- **安全な認証情報**：パスワードは OS のキーリングにのみ保存し、クエリ履歴はローカルの SQLite に保存します。
+
+### React2AP
+
+React2AP（React To AudioPlugin）は、オーディオプラグインの UI を React で書き、VST3、Audio Unit、CLAP として配布できるようにします。
+
+| リポジトリ | 言語 | 役割 |
+|---|---|---|
+| [`React2AP`](https://github.com/null-variable/React2AP) | TypeScript | JS SDK（`@react2ap/sdk`）、CLI、テンプレート |
+| [`React2AP-core`](https://github.com/null-variable/React2AP-core) | C++ | エンジン：プラグインフォーマット、コア DSP ブロック、WebView ブリッジ |
 
 ## コントリビュート
 

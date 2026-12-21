@@ -33,6 +33,8 @@ null-variable 也是如此：我们不局限于某一个领域或技术栈。我
 | 项目 | 简介 | 仓库 | 状态 |
 |---|---|---|---|
 | **[Proxelo](#proxelo)** | 通过 API 和 Web UI 管理的 Web 服务器、反向代理和负载均衡器 | [`proxelo`](https://github.com/null-variable/proxelo) · [`proxelo-proxy`](https://github.com/null-variable/proxelo-proxy) · [`proxelo-api`](https://github.com/null-variable/proxelo-api) | 早期开发 |
+| **[Gridly](#gridly)** | 让浏览表结构和编写查询更轻松的桌面数据库管理工具 | [`gridly`](https://github.com/null-variable/gridly) | v0.1 |
+| **[React2AP](#react2ap)** | 用 React 界面构建音频插件（VST3、AU、CLAP） | [`React2AP`](https://github.com/null-variable/React2AP) · [`React2AP-core`](https://github.com/null-variable/React2AP-core) | 筹备中 |
 
 更多项目正在筹备中。欢迎关注本组织，或浏览[全部仓库](https://github.com/orgs/null-variable/repositories)。
 
@@ -56,6 +58,29 @@ Proxelo 保留 nginx 的路由语义，用 API 取代配置文件，并在每次
 - **内置运维能力**：ACME 自动签发与续期（HTTP-01、TLS-ALPN-01）、round robin、least_conn 与被动健康检查、CEL 路由条件、Prometheus 指标。
 
 </details>
+
+### Gridly
+
+Gridly 是用 Tauri 2（Rust）和 React 构建的桌面数据库管理工具。首先支持 PostgreSQL，各数据库之间的差异都封装在 `Driver` trait 中，新增驱动无需修改界面代码。
+
+| 仓库 | 语言 | 职责 |
+|---|---|---|
+| [`gridly`](https://github.com/null-variable/gridly) | Rust · TypeScript | 桌面应用：`gridly-core` 驱动 crate 与 React 前端 |
+
+- **结构树**：数据库、模式、表、视图、物化视图、函数、序列，直到列、索引和约束。
+- **SQL 编辑器**：基于 CodeMirror 的 PostgreSQL 语法高亮与自动补全，可执行全部或仅执行选中部分，支持多语句脚本并显示服务器通知。
+- **轻松处理大结果集**：通过服务器端游标随滚动每次获取 100 行；取消正在执行的查询后仍可复用连接。
+- **清晰的错误信息**：显示 SQLSTATE、详情和提示，并在编辑器中用下划线标出错误位置。
+- **安全的凭据**：密码只保存在操作系统密钥环（keyring）中，查询历史保存在本地 SQLite。
+
+### React2AP
+
+React2AP（React To AudioPlugin）让你用 React 编写音频插件界面，并以 VST3、Audio Unit 或 CLAP 格式发布。
+
+| 仓库 | 语言 | 职责 |
+|---|---|---|
+| [`React2AP`](https://github.com/null-variable/React2AP) | TypeScript | JS SDK（`@react2ap/sdk`）、CLI 和模板 |
+| [`React2AP-core`](https://github.com/null-variable/React2AP-core) | C++ | 引擎：插件格式、核心 DSP 模块和 WebView 桥接 |
 
 ## 参与贡献
 

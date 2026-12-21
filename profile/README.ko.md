@@ -33,6 +33,8 @@ null-variable도 마찬가지입니다. 하나의 분야나 기술 스택에 묶
 | 프로젝트 | 설명 | 저장소 | 상태 |
 |---|---|---|---|
 | **[Proxelo](#proxelo)** | API와 웹 UI로 관리하는 웹 서버, 리버스 프록시, 로드 밸런서 | [`proxelo`](https://github.com/null-variable/proxelo) · [`proxelo-proxy`](https://github.com/null-variable/proxelo-proxy) · [`proxelo-api`](https://github.com/null-variable/proxelo-api) | 초기 개발 |
+| **[Gridly](#gridly)** | 스키마 탐색과 쿼리 작성을 쉽게 해주는 데스크톱 DB 매니저 | [`gridly`](https://github.com/null-variable/gridly) | v0.1 |
+| **[React2AP](#react2ap)** | React UI로 오디오 플러그인(VST3, AU, CLAP)을 만드는 도구 | [`React2AP`](https://github.com/null-variable/React2AP) · [`React2AP-core`](https://github.com/null-variable/React2AP-core) | 준비 중 |
 
 더 많은 프로젝트를 준비하고 있습니다. 이 조직을 Watch하거나 [전체 저장소](https://github.com/orgs/null-variable/repositories)를 둘러보세요.
 
@@ -56,6 +58,29 @@ nginx의 라우팅 의미를 그대로 가져오고, 설정은 파일 대신 API
 - **운영 기능 내장**: ACME 자동 발급·갱신(HTTP-01, TLS-ALPN-01), round robin·least_conn·passive health, CEL 라우트 조건, Prometheus 메트릭.
 
 </details>
+
+### Gridly
+
+Tauri 2(Rust)와 React로 만든 데스크톱 DB 매니저입니다. 1차 지원 DB는 PostgreSQL이고, DB별 차이는 `Driver` 트레이트 안에 두어 새 드라이버를 추가해도 화면 코드는 바뀌지 않습니다.
+
+| 저장소 | 언어 | 역할 |
+|---|---|---|
+| [`gridly`](https://github.com/null-variable/gridly) | Rust · TypeScript | 데스크톱 앱: `gridly-core` 드라이버 크레이트와 React 프론트엔드 |
+
+- **스키마 트리**: 데이터베이스, 스키마, 테이블, 뷰, 구체화 뷰, 함수, 시퀀스부터 컬럼, 인덱스, 제약조건까지.
+- **SQL 편집기**: CodeMirror 기반 PostgreSQL 문법 강조·자동완성, 전체 또는 선택 영역 실행, 여러 문장 스크립트와 서버 알림 표시.
+- **큰 결과도 가볍게**: 서버 쪽 커서로 스크롤할 때마다 100행씩 가져오고, 실행 중인 쿼리를 취소해도 연결을 재사용합니다.
+- **읽기 쉬운 오류**: SQLSTATE, 상세, 힌트를 보여 주고 오류 위치를 편집기에 밑줄로 표시합니다.
+- **안전한 자격 증명**: 비밀번호는 OS 보안 저장소(keyring)에만 두고, 쿼리 기록은 로컬 SQLite에 저장합니다.
+
+### React2AP
+
+React2AP(React To AudioPlugin)는 오디오 플러그인 UI를 React로 작성해 VST3, Audio Unit, CLAP으로 배포할 수 있게 합니다.
+
+| 저장소 | 언어 | 역할 |
+|---|---|---|
+| [`React2AP`](https://github.com/null-variable/React2AP) | TypeScript | JS SDK(`@react2ap/sdk`), CLI, 템플릿 |
+| [`React2AP-core`](https://github.com/null-variable/React2AP-core) | C++ | 엔진: 플러그인 포맷, 코어 DSP 블록, WebView 브리지 |
 
 ## 기여
 
