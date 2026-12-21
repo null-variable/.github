@@ -35,6 +35,8 @@ null-variable is an open source organization that works the same way: we do not 
 | **[Proxelo](#proxelo)** | Web server, reverse proxy and load balancer managed through an API and a web UI | [`proxelo`](https://github.com/null-variable/proxelo) · [`proxelo-proxy`](https://github.com/null-variable/proxelo-proxy) · [`proxelo-api`](https://github.com/null-variable/proxelo-api) | Early development |
 | **[Gridly](#gridly)** | Desktop database manager for schema browsing and query writing | [`gridly`](https://github.com/null-variable/gridly) | v0.1 |
 | **[React2AP](#react2ap)** | Build audio plugins (VST3, AU, CLAP) with a React UI | [`React2AP`](https://github.com/null-variable/React2AP) · [`React2AP-core`](https://github.com/null-variable/React2AP-core) | Preparing |
+| **[null-term](#null-term)** | GPU-native terminal with an agent workspace and built-in MCP | [`null-term`](https://github.com/null-variable/null-term) | Design stage |
+| **[docs-binder](#docs-binder)** | Fast document app for docx, hwp, xlsx, pptx, pdf and Markdown with built-in MCP | [`docs-binder`](https://github.com/null-variable/docs-binder) | Design stage |
 
 More projects are on the way. Watch this organization or browse [all repositories](https://github.com/orgs/null-variable/repositories).
 
@@ -95,6 +97,24 @@ React2AP (React To AudioPlugin) lets you write an audio plugin UI in React and s
 |---|---|---|
 | [`React2AP`](https://github.com/null-variable/React2AP) | TypeScript | JS SDK (`@react2ap/sdk`), CLI and templates |
 | [`React2AP-core`](https://github.com/null-variable/React2AP-core) | C++ | Engine: plugin formats, core DSP blocks and WebView bridge |
+
+### null-term
+
+null-term is a GPU-native, AI-ready terminal built with [GPUI](https://www.gpui.rs) in Rust.
+
+- **Fast and light**: renders straight to the GPU, with no WebView or Electron.
+- **Agent workspace**: runs CLI agents (Claude Code, Codex, Gemini, …) in panes, tracks their state and notifies you when they need you.
+- **Built-in MCP server**: agents can read panes and run commands under your permission policy.
+- **Remote and files**: SSH and Teleport hosts and an SFTP and FTP/FTPS file panel in one app.
+
+### docs-binder
+
+docs-binder is a fast, cross-platform document app built with [GPUI](https://www.gpui.rs) in Rust.
+
+- **One app for office documents**: docx, hwp, hwpx, xlsx, xls, csv, pptx, ppt, pdf and Markdown on macOS, Windows and Linux.
+- **Faithful round-trip**: saves only what you changed, so the rest of the file stays as it was.
+- **AI through MCP**: MCP clients can read, search and edit open documents, and every AI change is a suggestion you apply or ignore.
+- **Protected documents**: an optional self-hosted server can make certain documents open only through your organization.
 
 ## Contributing
 

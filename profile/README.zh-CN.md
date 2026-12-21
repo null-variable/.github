@@ -35,6 +35,8 @@ null-variable 也是如此：我们不局限于某一个领域或技术栈。我
 | **[Proxelo](#proxelo)** | 通过 API 和 Web UI 管理的 Web 服务器、反向代理和负载均衡器 | [`proxelo`](https://github.com/null-variable/proxelo) · [`proxelo-proxy`](https://github.com/null-variable/proxelo-proxy) · [`proxelo-api`](https://github.com/null-variable/proxelo-api) | 早期开发 |
 | **[Gridly](#gridly)** | 让浏览表结构和编写查询更轻松的桌面数据库管理工具 | [`gridly`](https://github.com/null-variable/gridly) | v0.1 |
 | **[React2AP](#react2ap)** | 用 React 界面构建音频插件（VST3、AU、CLAP） | [`React2AP`](https://github.com/null-variable/React2AP) · [`React2AP-core`](https://github.com/null-variable/React2AP-core) | 筹备中 |
+| **[null-term](#null-term)** | 内置智能体工作区和 MCP 的 GPU 原生终端 | [`null-term`](https://github.com/null-variable/null-term) | 设计阶段 |
+| **[docs-binder](#docs-binder)** | 支持 docx、hwp、xlsx、pptx、pdf 和 Markdown 并内置 MCP 的文档应用 | [`docs-binder`](https://github.com/null-variable/docs-binder) | 设计阶段 |
 
 更多项目正在筹备中。欢迎关注本组织，或浏览[全部仓库](https://github.com/orgs/null-variable/repositories)。
 
@@ -81,6 +83,24 @@ React2AP（React To AudioPlugin）让你用 React 编写音频插件界面，并
 |---|---|---|
 | [`React2AP`](https://github.com/null-variable/React2AP) | TypeScript | JS SDK（`@react2ap/sdk`）、CLI 和模板 |
 | [`React2AP-core`](https://github.com/null-variable/React2AP-core) | C++ | 引擎：插件格式、核心 DSP 模块和 WebView 桥接 |
+
+### null-term
+
+null-term 是用 Rust 和 [GPUI](https://www.gpui.rs) 构建的 GPU 原生、面向 AI 的终端。
+
+- **快速轻量**：直接在 GPU 上渲染，不使用 WebView 或 Electron。
+- **智能体工作区**：在窗格中运行 CLI 智能体（Claude Code、Codex、Gemini 等），跟踪其状态，并在需要你处理时发出通知。
+- **内置 MCP 服务器**：智能体可以在你的权限策略范围内读取窗格并执行命令。
+- **远程与文件**：在一个应用中使用 SSH、Teleport 主机以及 SFTP、FTP/FTPS 文件面板。
+
+### docs-binder
+
+docs-binder 是用 Rust 和 [GPUI](https://www.gpui.rs) 构建的快速跨平台文档应用。
+
+- **一个应用处理办公文档**：在 macOS、Windows 和 Linux 上处理 docx、hwp、hwpx、xlsx、xls、csv、pptx、ppt、pdf 和 Markdown。
+- **保真保存**：只保存你修改过的部分，文件的其余内容保持原样。
+- **通过 MCP 接入 AI**：MCP 客户端可以读取、搜索和编辑已打开的文档，AI 的每一处修改都是可以应用或忽略的建议。
+- **受保护的文档**：可选的自托管服务器可以让特定文档只能在你的组织内打开。
 
 ## 参与贡献
 

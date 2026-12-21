@@ -35,6 +35,8 @@ null-variable も同じです。ひとつの分野や技術スタックに縛ら
 | **[Proxelo](#proxelo)** | API と Web UI で管理する Web サーバー、リバースプロキシ、ロードバランサー | [`proxelo`](https://github.com/null-variable/proxelo) · [`proxelo-proxy`](https://github.com/null-variable/proxelo-proxy) · [`proxelo-api`](https://github.com/null-variable/proxelo-api) | 開発初期 |
 | **[Gridly](#gridly)** | スキーマの閲覧とクエリ作成を手軽にするデスクトップ DB マネージャー | [`gridly`](https://github.com/null-variable/gridly) | v0.1 |
 | **[React2AP](#react2ap)** | React の UI でオーディオプラグイン（VST3、AU、CLAP）を作るツール | [`React2AP`](https://github.com/null-variable/React2AP) · [`React2AP-core`](https://github.com/null-variable/React2AP-core) | 準備中 |
+| **[null-term](#null-term)** | エージェントワークスペースと MCP を内蔵した GPU ネイティブのターミナル | [`null-term`](https://github.com/null-variable/null-term) | 設計段階 |
+| **[docs-binder](#docs-binder)** | docx、hwp、xlsx、pptx、pdf、Markdown を扱う MCP 内蔵のドキュメントアプリ | [`docs-binder`](https://github.com/null-variable/docs-binder) | 設計段階 |
 
 今後も新しいプロジェクトを準備しています。この Organization を Watch するか、[すべてのリポジトリ](https://github.com/orgs/null-variable/repositories)をご覧ください。
 
@@ -81,6 +83,24 @@ React2AP（React To AudioPlugin）は、オーディオプラグインの UI を
 |---|---|---|
 | [`React2AP`](https://github.com/null-variable/React2AP) | TypeScript | JS SDK（`@react2ap/sdk`）、CLI、テンプレート |
 | [`React2AP-core`](https://github.com/null-variable/React2AP-core) | C++ | エンジン：プラグインフォーマット、コア DSP ブロック、WebView ブリッジ |
+
+### null-term
+
+[GPUI](https://www.gpui.rs)（Rust）で作る、GPU ネイティブで AI 対応のターミナルです。
+
+- **高速で軽量**：WebView や Electron を使わず、GPU に直接描画します。
+- **エージェントワークスペース**：CLI エージェント（Claude Code、Codex、Gemini など）をペインで実行し、状態を追跡して、対応が必要なときに通知します。
+- **MCP サーバー内蔵**：エージェントは権限ポリシーの範囲でペインを読み取り、コマンドを実行できます。
+- **リモートとファイル**：SSH・Teleport ホストと SFTP・FTP/FTPS ファイルパネルをひとつのアプリで使えます。
+
+### docs-binder
+
+[GPUI](https://www.gpui.rs)（Rust）で作る、高速なクロスプラットフォームのドキュメントアプリです。
+
+- **オフィス文書をひとつのアプリで**：macOS、Windows、Linux で docx、hwp、hwpx、xlsx、xls、csv、pptx、ppt、pdf、Markdown を扱えます。
+- **元のファイルを保つ保存**：変更した部分だけを保存するので、それ以外は元のファイルのまま残ります。
+- **MCP で AI と連携**：MCP クライアントが開いている文書を読み取り、検索し、編集できます。AI による変更はすべて、適用するか無視するかを選べる提案です。
+- **保護された文書**：オプションのセルフホストサーバーで、特定の文書を組織内でのみ開けるようにできます。
 
 ## コントリビュート
 

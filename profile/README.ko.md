@@ -35,6 +35,8 @@ null-variable도 마찬가지입니다. 하나의 분야나 기술 스택에 묶
 | **[Proxelo](#proxelo)** | API와 웹 UI로 관리하는 웹 서버, 리버스 프록시, 로드 밸런서 | [`proxelo`](https://github.com/null-variable/proxelo) · [`proxelo-proxy`](https://github.com/null-variable/proxelo-proxy) · [`proxelo-api`](https://github.com/null-variable/proxelo-api) | 초기 개발 |
 | **[Gridly](#gridly)** | 스키마 탐색과 쿼리 작성을 쉽게 해주는 데스크톱 DB 매니저 | [`gridly`](https://github.com/null-variable/gridly) | v0.1 |
 | **[React2AP](#react2ap)** | React UI로 오디오 플러그인(VST3, AU, CLAP)을 만드는 도구 | [`React2AP`](https://github.com/null-variable/React2AP) · [`React2AP-core`](https://github.com/null-variable/React2AP-core) | 준비 중 |
+| **[null-term](#null-term)** | 에이전트 워크스페이스와 MCP를 내장한 GPU 네이티브 터미널 | [`null-term`](https://github.com/null-variable/null-term) | 설계 단계 |
+| **[docs-binder](#docs-binder)** | docx, hwp, xlsx, pptx, pdf, Markdown을 다루는 MCP 내장 문서 앱 | [`docs-binder`](https://github.com/null-variable/docs-binder) | 설계 단계 |
 
 더 많은 프로젝트를 준비하고 있습니다. 이 조직을 Watch하거나 [전체 저장소](https://github.com/orgs/null-variable/repositories)를 둘러보세요.
 
@@ -81,6 +83,24 @@ React2AP(React To AudioPlugin)는 오디오 플러그인 UI를 React로 작성�
 |---|---|---|
 | [`React2AP`](https://github.com/null-variable/React2AP) | TypeScript | JS SDK(`@react2ap/sdk`), CLI, 템플릿 |
 | [`React2AP-core`](https://github.com/null-variable/React2AP-core) | C++ | 엔진: 플러그인 포맷, 코어 DSP 블록, WebView 브리지 |
+
+### null-term
+
+[GPUI](https://www.gpui.rs)(Rust)로 만드는 GPU 네이티브, AI 친화 터미널입니다.
+
+- **빠르고 가벼움**: WebView나 Electron 없이 GPU로 바로 렌더링합니다.
+- **에이전트 워크스페이스**: CLI 에이전트(Claude Code, Codex, Gemini 등)를 pane에서 실행하고, 상태를 추적하고, 확인이 필요할 때 알려 줍니다.
+- **내장 MCP 서버**: 에이전트가 사용자의 권한 정책 안에서 pane을 읽고 명령을 실행합니다.
+- **원격과 파일**: SSH·Teleport 호스트와 SFTP·FTP/FTPS 파일 패널을 한 앱에서 씁니다.
+
+### docs-binder
+
+[GPUI](https://www.gpui.rs)(Rust)로 만드는 빠른 크로스플랫폼 문서 앱입니다.
+
+- **오피스 문서를 한 앱에서**: macOS, Windows, Linux에서 docx, hwp, hwpx, xlsx, xls, csv, pptx, ppt, pdf, Markdown을 다룹니다.
+- **원본 보존 저장**: 바꾼 부분만 저장하므로 나머지는 원래 파일 그대로 남습니다.
+- **MCP로 AI 연동**: MCP 클라이언트가 열린 문서를 읽고, 검색하고, 편집합니다. AI의 모든 변경은 적용하거나 무시할 수 있는 제안입니다.
+- **보호 문서**: 선택형 자체 호스팅 서버로 특정 문서를 조직 안에서만 열리게 할 수 있습니다.
 
 ## 기여
 
