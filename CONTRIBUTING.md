@@ -27,6 +27,7 @@ Thank you for contributing to null-variable. This guide applies to every reposit
 | Proxelo | [`proxelo-proxy`](https://github.com/null-variable/proxelo-proxy) (Rust) | `cargo fmt --check`, `cargo clippy -- -D warnings`, `cargo test` |
 | Proxelo | [`proxelo-api`](https://github.com/null-variable/proxelo-api) (Protobuf) | `buf lint`, `buf breaking`, commit `gen/go` after `buf generate` |
 | Gridly | [`gridly`](https://github.com/null-variable/gridly) (Rust · TypeScript) | `npm run typecheck`, `cargo test --workspace` in `src-tauri` |
+| null-term | [`null-term`](https://github.com/null-variable/null-term) (Rust) | `cargo fmt --all --check`, `cargo clippy --workspace --all-targets --locked -- -D warnings`, `cargo test --workspace --locked` |
 
 New projects add their rows here when they are published.
 

@@ -35,7 +35,7 @@ null-variable も同じです。ひとつの分野や技術スタックに縛ら
 | **[Proxelo](#proxelo)** | API と Web UI で管理する Web サーバー、リバースプロキシ、ロードバランサー | [`proxelo`](https://github.com/null-variable/proxelo) · [`proxelo-proxy`](https://github.com/null-variable/proxelo-proxy) · [`proxelo-api`](https://github.com/null-variable/proxelo-api) | 開発初期 |
 | **[Gridly](#gridly)** | スキーマの閲覧とクエリ作成を手軽にするデスクトップ DB マネージャー | [`gridly`](https://github.com/null-variable/gridly) | v0.1 |
 | **[React2AP](#react2ap)** | React の UI でオーディオプラグイン（VST3、AU、CLAP）を作るツール | [`React2AP`](https://github.com/null-variable/React2AP) · [`React2AP-core`](https://github.com/null-variable/React2AP-core) | 準備中 |
-| **[null-term](#null-term)** | エージェントワークスペースと MCP を内蔵した GPU ネイティブのターミナル | [`null-term`](https://github.com/null-variable/null-term) | 設計段階 |
+| **[null-term](#null-term)** | エージェントワークスペースと MCP を内蔵した GPU ネイティブのターミナル | [`null-term`](https://github.com/null-variable/null-term) | 開発初期 |
 | **[docs-binder](#docs-binder)** | docx、hwp、xlsx、pptx、pdf、Markdown を扱う MCP 内蔵のドキュメントアプリ | [`docs-binder`](https://github.com/null-variable/docs-binder) | 設計段階 |
 
 今後も新しいプロジェクトを準備しています。この Organization を Watch するか、[すべてのリポジトリ](https://github.com/orgs/null-variable/repositories)をご覧ください。

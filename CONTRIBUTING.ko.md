@@ -27,6 +27,7 @@ null-variable에 기여해 주셔서 고맙습니다. 이 문서는 조직 안�
 | Proxelo | [`proxelo-proxy`](https://github.com/null-variable/proxelo-proxy) (Rust) | `cargo fmt --check`, `cargo clippy -- -D warnings`, `cargo test` |
 | Proxelo | [`proxelo-api`](https://github.com/null-variable/proxelo-api) (Protobuf) | `buf lint`, `buf breaking`, `buf generate` 후 `gen/go` 커밋 |
 | Gridly | [`gridly`](https://github.com/null-variable/gridly) (Rust · TypeScript) | `npm run typecheck`, `src-tauri`에서 `cargo test --workspace` |
+| null-term | [`null-term`](https://github.com/null-variable/null-term) (Rust) | `cargo fmt --all --check`, `cargo clippy --workspace --all-targets --locked -- -D warnings`, `cargo test --workspace --locked` |
 
 새 프로젝트를 공개하면 이 표에 행을 추가합니다.
 

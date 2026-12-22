@@ -35,7 +35,7 @@ null-variable is an open source organization that works the same way: we do not 
 | **[Proxelo](#proxelo)** | Web server, reverse proxy and load balancer managed through an API and a web UI | [`proxelo`](https://github.com/null-variable/proxelo) · [`proxelo-proxy`](https://github.com/null-variable/proxelo-proxy) · [`proxelo-api`](https://github.com/null-variable/proxelo-api) | Early development |
 | **[Gridly](#gridly)** | Desktop database manager for schema browsing and query writing | [`gridly`](https://github.com/null-variable/gridly) | v0.1 |
 | **[React2AP](#react2ap)** | Build audio plugins (VST3, AU, CLAP) with a React UI | [`React2AP`](https://github.com/null-variable/React2AP) · [`React2AP-core`](https://github.com/null-variable/React2AP-core) | Preparing |
-| **[null-term](#null-term)** | GPU-native terminal with an agent workspace and built-in MCP | [`null-term`](https://github.com/null-variable/null-term) | Design stage |
+| **[null-term](#null-term)** | GPU-native terminal with an agent workspace and built-in MCP | [`null-term`](https://github.com/null-variable/null-term) | Early development |
 | **[docs-binder](#docs-binder)** | Fast document app for docx, hwp, xlsx, pptx, pdf and Markdown with built-in MCP | [`docs-binder`](https://github.com/null-variable/docs-binder) | Design stage |
 
 More projects are on the way. Watch this organization or browse [all repositories](https://github.com/orgs/null-variable/repositories).

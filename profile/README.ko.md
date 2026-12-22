@@ -35,7 +35,7 @@ null-variable도 마찬가지입니다. 하나의 분야나 기술 스택에 묶
 | **[Proxelo](#proxelo)** | API와 웹 UI로 관리하는 웹 서버, 리버스 프록시, 로드 밸런서 | [`proxelo`](https://github.com/null-variable/proxelo) · [`proxelo-proxy`](https://github.com/null-variable/proxelo-proxy) · [`proxelo-api`](https://github.com/null-variable/proxelo-api) | 초기 개발 |
 | **[Gridly](#gridly)** | 스키마 탐색과 쿼리 작성을 쉽게 해주는 데스크톱 DB 매니저 | [`gridly`](https://github.com/null-variable/gridly) | v0.1 |
 | **[React2AP](#react2ap)** | React UI로 오디오 플러그인(VST3, AU, CLAP)을 만드는 도구 | [`React2AP`](https://github.com/null-variable/React2AP) · [`React2AP-core`](https://github.com/null-variable/React2AP-core) | 준비 중 |
-| **[null-term](#null-term)** | 에이전트 워크스페이스와 MCP를 내장한 GPU 네이티브 터미널 | [`null-term`](https://github.com/null-variable/null-term) | 설계 단계 |
+| **[null-term](#null-term)** | 에이전트 워크스페이스와 MCP를 내장한 GPU 네이티브 터미널 | [`null-term`](https://github.com/null-variable/null-term) | 초기 개발 |
 | **[docs-binder](#docs-binder)** | docx, hwp, xlsx, pptx, pdf, Markdown을 다루는 MCP 내장 문서 앱 | [`docs-binder`](https://github.com/null-variable/docs-binder) | 설계 단계 |
 
 더 많은 프로젝트를 준비하고 있습니다. 이 조직을 Watch하거나 [전체 저장소](https://github.com/orgs/null-variable/repositories)를 둘러보세요.
