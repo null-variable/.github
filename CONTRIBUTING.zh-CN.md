@@ -26,6 +26,7 @@
 | Proxelo | [`proxelo`](https://github.com/null-variable/proxelo) (Go) | `gofmt -l .` 无输出、`go vet ./...`、`go test -race ./...` |
 | Proxelo | [`proxelo-proxy`](https://github.com/null-variable/proxelo-proxy) (Rust) | `cargo fmt --check`、`cargo clippy -- -D warnings`、`cargo test` |
 | Proxelo | [`proxelo-api`](https://github.com/null-variable/proxelo-api) (Protobuf) | `buf lint`、`buf breaking`，执行 `buf generate` 后提交 `gen/go` |
+| Gridly | [`gridly`](https://github.com/null-variable/gridly) (Rust · TypeScript) | `npm run typecheck`、在 `src-tauri` 中执行 `cargo test --workspace` |
 
 新项目公开后会在此表中添加对应的行。
 

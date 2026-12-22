@@ -26,6 +26,7 @@ Thank you for contributing to null-variable. This guide applies to every reposit
 | Proxelo | [`proxelo`](https://github.com/null-variable/proxelo) (Go) | `gofmt -l .` prints nothing, `go vet ./...`, `go test -race ./...` |
 | Proxelo | [`proxelo-proxy`](https://github.com/null-variable/proxelo-proxy) (Rust) | `cargo fmt --check`, `cargo clippy -- -D warnings`, `cargo test` |
 | Proxelo | [`proxelo-api`](https://github.com/null-variable/proxelo-api) (Protobuf) | `buf lint`, `buf breaking`, commit `gen/go` after `buf generate` |
+| Gridly | [`gridly`](https://github.com/null-variable/gridly) (Rust · TypeScript) | `npm run typecheck`, `cargo test --workspace` in `src-tauri` |
 
 New projects add their rows here when they are published.
 
