@@ -27,7 +27,9 @@ Thank you for contributing to null-variable. This guide applies to every reposit
 | Proxelo | [`proxelo-proxy`](https://github.com/null-variable/proxelo-proxy) (Rust) | `cargo fmt --check`, `cargo clippy -- -D warnings`, `cargo test` |
 | Proxelo | [`proxelo-api`](https://github.com/null-variable/proxelo-api) (Protobuf) | `buf lint`, `buf breaking`, commit `gen/go` after `buf generate` |
 | Gridly | [`gridly`](https://github.com/null-variable/gridly) (Rust · TypeScript) | `npm run typecheck`, `cargo test --workspace` in `src-tauri` |
-| null-term | [`null-term`](https://github.com/null-variable/null-term) (Rust) | `cargo fmt --all --check`, `cargo clippy --workspace --all-targets --locked -- -D warnings`, `cargo test --workspace --locked` |
+| null-term | [`null-term`](https://github.com/null-variable/null-term) (Rust) | `cargo fmt --all --check`, `cargo fmt --manifest-path fuzz/Cargo.toml --check`, `cargo clippy --workspace --all-targets --locked -- -D warnings`, `cargo test --workspace --locked` |
+| docs-binder | [`docs-binder`](https://github.com/null-variable/docs-binder) (Rust) | `cargo fmt --all --check`, `cargo clippy --workspace --all-targets --locked -- -D warnings`, `cargo test --workspace --locked`, `cargo deny check licenses bans sources` |
+| React2AP | [`React2AP-core`](https://github.com/null-variable/React2AP-core) (C++) | For each of the `release`, `asan` and `tsan` presets: `cmake --preset <preset>`, `cmake --build --preset <preset>`, `ctest --test-dir build/<preset> --output-on-failure` |
 
 New projects add their rows here when they are published.
 

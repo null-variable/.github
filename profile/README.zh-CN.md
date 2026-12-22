@@ -34,7 +34,7 @@ null-variable 也是如此：我们不局限于某一个领域或技术栈。我
 |---|---|---|---|
 | **[Proxelo](#proxelo)** | 通过 API 和 Web UI 管理的 Web 服务器、反向代理和负载均衡器 | [`proxelo`](https://github.com/null-variable/proxelo) · [`proxelo-proxy`](https://github.com/null-variable/proxelo-proxy) · [`proxelo-api`](https://github.com/null-variable/proxelo-api) | 早期开发 |
 | **[Gridly](#gridly)** | 让浏览表结构和编写查询更轻松的桌面数据库管理工具 | [`gridly`](https://github.com/null-variable/gridly) | v0.1 |
-| **[React2AP](#react2ap)** | 用 React 界面构建音频插件（VST3、AU、CLAP） | [`React2AP`](https://github.com/null-variable/React2AP) · [`React2AP-core`](https://github.com/null-variable/React2AP-core) | 筹备中 |
+| **[React2AP](#react2ap)** | 用 React 界面构建音频插件（VST3、AU、CLAP） | [`React2AP`](https://github.com/null-variable/React2AP) · [`React2AP-core`](https://github.com/null-variable/React2AP-core) | 早期开发 |
 | **[null-term](#null-term)** | 内置智能体工作区和 MCP 的 GPU 原生终端 | [`null-term`](https://github.com/null-variable/null-term) | 早期开发 |
 | **[docs-binder](#docs-binder)** | 支持 docx、hwp、xlsx、pptx、pdf 和 Markdown 并内置 MCP 的文档应用 | [`docs-binder`](https://github.com/null-variable/docs-binder) | 早期开发 |
 
