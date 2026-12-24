@@ -44,11 +44,11 @@ null-variable 也是如此：我们不局限于某一个领域或技术栈。我
 
 Proxelo 保留 nginx 的路由语义，用 API 取代配置文件，并在每次变更生效前进行模拟验证。
 
-| 仓库 | 语言 | 职责 |
-|---|---|---|
-| [`proxelo`](https://github.com/null-variable/proxelo) | Go | 控制平面：REST API、Web UI、SQLite、ACME、快照编译器 |
-| [`proxelo-proxy`](https://github.com/null-variable/proxelo-proxy) | Rust | 数据平面：基于当前快照处理 HTTP/1.1、HTTP/2、TLS 和代理 |
-| [`proxelo-api`](https://github.com/null-variable/proxelo-api) | Protobuf | 两个进程共享的快照与分发协议 |
+| 仓库 | 语言 | 职责 | CI |
+|---|---|---|---|
+| [`proxelo`](https://github.com/null-variable/proxelo) | Go | 控制平面：REST API、Web UI、SQLite、ACME、快照编译器 | [![ci](https://github.com/null-variable/proxelo/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/proxelo/actions/workflows/ci.yml) |
+| [`proxelo-proxy`](https://github.com/null-variable/proxelo-proxy) | Rust | 数据平面：基于当前快照处理 HTTP/1.1、HTTP/2、TLS 和代理 | [![ci](https://github.com/null-variable/proxelo-proxy/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/proxelo-proxy/actions/workflows/ci.yml) |
+| [`proxelo-api`](https://github.com/null-variable/proxelo-api) | Protobuf | 两个进程共享的快照与分发协议 | [![ci](https://github.com/null-variable/proxelo-api/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/proxelo-api/actions/workflows/ci.yml) |
 
 <details>
 <summary>主要特性</summary>
@@ -79,14 +79,18 @@ Gridly 是用 Tauri 2（Rust）和 React 构建的桌面数据库管理工具。
 
 React2AP（React To AudioPlugin）让你用 React 编写音频插件界面，并以 VST3、Audio Unit 或 CLAP 格式发布。
 
-| 仓库 | 语言 | 职责 |
-|---|---|---|
-| [`React2AP`](https://github.com/null-variable/React2AP) | TypeScript | JS SDK（`@react2ap/sdk`）、CLI 和模板 |
-| [`React2AP-core`](https://github.com/null-variable/React2AP-core) | C++ | 引擎：插件格式、核心 DSP 模块和 WebView 桥接 |
+| 仓库 | 语言 | 职责 | CI |
+|---|---|---|---|
+| [`React2AP`](https://github.com/null-variable/React2AP) | TypeScript | JS SDK（`@react2ap/sdk`）、CLI 和模板 | [![ci](https://github.com/null-variable/React2AP/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/React2AP/actions/workflows/ci.yml) |
+| [`React2AP-core`](https://github.com/null-variable/React2AP-core) | C++ | 引擎：插件格式、核心 DSP 模块和 WebView 桥接 | [![ci](https://github.com/null-variable/React2AP-core/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/React2AP-core/actions/workflows/ci.yml) |
 
 ### null-term
 
 null-term 是用 Rust 和 [GPUI](https://www.gpui.rs) 构建的 GPU 原生、面向 AI 的终端。
+
+| 仓库 | 语言 | 职责 | CI |
+|---|---|---|---|
+| [`null-term`](https://github.com/null-variable/null-term) | Rust | 桌面应用：终端、智能体工作区和 MCP 服务器 | [![ci](https://github.com/null-variable/null-term/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/null-term/actions/workflows/ci.yml) |
 
 - **快速轻量**：直接在 GPU 上渲染，不使用 WebView 或 Electron。
 - **智能体工作区**：在窗格中运行 CLI 智能体（Claude Code、Codex、Gemini 等），跟踪其状态，并在需要你处理时发出通知。
@@ -96,6 +100,10 @@ null-term 是用 Rust 和 [GPUI](https://www.gpui.rs) 构建的 GPU 原生、面
 ### docs-binder
 
 docs-binder 是用 Rust 和 [GPUI](https://www.gpui.rs) 构建的快速跨平台文档应用。
+
+| 仓库 | 语言 | 职责 | CI |
+|---|---|---|---|
+| [`docs-binder`](https://github.com/null-variable/docs-binder) | Rust | 桌面应用：文档编辑、格式编解码器和 MCP 服务器 | [![ci](https://github.com/null-variable/docs-binder/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/docs-binder/actions/workflows/ci.yml) |
 
 - **一个应用处理办公文档**：在 macOS、Windows 和 Linux 上处理 docx、hwp、hwpx、xlsx、xls、csv、pptx、ppt、pdf 和 Markdown。
 - **保真保存**：只保存你修改过的部分，文件的其余内容保持原样。

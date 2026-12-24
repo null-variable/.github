@@ -44,11 +44,11 @@ null-variable도 마찬가지입니다. 하나의 분야나 기술 스택에 묶
 
 nginx의 라우팅 의미를 그대로 가져오고, 설정은 파일 대신 API로 다루며, 적용 전에 시뮬레이션으로 검증합니다.
 
-| 저장소 | 언어 | 역할 |
-|---|---|---|
-| [`proxelo`](https://github.com/null-variable/proxelo) | Go | 컨트롤 플레인: REST API, 웹 UI, SQLite, ACME, 스냅샷 컴파일러 |
-| [`proxelo-proxy`](https://github.com/null-variable/proxelo-proxy) | Rust | 데이터 플레인: 활성 스냅샷으로 HTTP/1.1, HTTP/2, TLS, 프록시 처리 |
-| [`proxelo-api`](https://github.com/null-variable/proxelo-api) | Protobuf | 두 프로세스가 공유하는 스냅샷·배포 프로토콜 |
+| 저장소 | 언어 | 역할 | CI |
+|---|---|---|---|
+| [`proxelo`](https://github.com/null-variable/proxelo) | Go | 컨트롤 플레인: REST API, 웹 UI, SQLite, ACME, 스냅샷 컴파일러 | [![ci](https://github.com/null-variable/proxelo/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/proxelo/actions/workflows/ci.yml) |
+| [`proxelo-proxy`](https://github.com/null-variable/proxelo-proxy) | Rust | 데이터 플레인: 활성 스냅샷으로 HTTP/1.1, HTTP/2, TLS, 프록시 처리 | [![ci](https://github.com/null-variable/proxelo-proxy/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/proxelo-proxy/actions/workflows/ci.yml) |
+| [`proxelo-api`](https://github.com/null-variable/proxelo-api) | Protobuf | 두 프로세스가 공유하는 스냅샷·배포 프로토콜 | [![ci](https://github.com/null-variable/proxelo-api/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/proxelo-api/actions/workflows/ci.yml) |
 
 <details>
 <summary>주요 기능</summary>
@@ -79,14 +79,18 @@ Tauri 2(Rust)와 React로 만든 데스크톱 DB 매니저입니다. 1차 지원
 
 React2AP(React To AudioPlugin)는 오디오 플러그인 UI를 React로 작성해 VST3, Audio Unit, CLAP으로 배포할 수 있게 합니다.
 
-| 저장소 | 언어 | 역할 |
-|---|---|---|
-| [`React2AP`](https://github.com/null-variable/React2AP) | TypeScript | JS SDK(`@react2ap/sdk`), CLI, 템플릿 |
-| [`React2AP-core`](https://github.com/null-variable/React2AP-core) | C++ | 엔진: 플러그인 포맷, 코어 DSP 블록, WebView 브리지 |
+| 저장소 | 언어 | 역할 | CI |
+|---|---|---|---|
+| [`React2AP`](https://github.com/null-variable/React2AP) | TypeScript | JS SDK(`@react2ap/sdk`), CLI, 템플릿 | [![ci](https://github.com/null-variable/React2AP/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/React2AP/actions/workflows/ci.yml) |
+| [`React2AP-core`](https://github.com/null-variable/React2AP-core) | C++ | 엔진: 플러그인 포맷, 코어 DSP 블록, WebView 브리지 | [![ci](https://github.com/null-variable/React2AP-core/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/React2AP-core/actions/workflows/ci.yml) |
 
 ### null-term
 
 [GPUI](https://www.gpui.rs)(Rust)로 만드는 GPU 네이티브, AI 친화 터미널입니다.
+
+| 저장소 | 언어 | 역할 | CI |
+|---|---|---|---|
+| [`null-term`](https://github.com/null-variable/null-term) | Rust | 데스크톱 앱: 터미널, 에이전트 워크스페이스, MCP 서버 | [![ci](https://github.com/null-variable/null-term/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/null-term/actions/workflows/ci.yml) |
 
 - **빠르고 가벼움**: WebView나 Electron 없이 GPU로 바로 렌더링합니다.
 - **에이전트 워크스페이스**: CLI 에이전트(Claude Code, Codex, Gemini 등)를 pane에서 실행하고, 상태를 추적하고, 확인이 필요할 때 알려 줍니다.
@@ -96,6 +100,10 @@ React2AP(React To AudioPlugin)는 오디오 플러그인 UI를 React로 작성�
 ### docs-binder
 
 [GPUI](https://www.gpui.rs)(Rust)로 만드는 빠른 크로스플랫폼 문서 앱입니다.
+
+| 저장소 | 언어 | 역할 | CI |
+|---|---|---|---|
+| [`docs-binder`](https://github.com/null-variable/docs-binder) | Rust | 데스크톱 앱: 문서 편집, 포맷 코덱, MCP 서버 | [![ci](https://github.com/null-variable/docs-binder/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/docs-binder/actions/workflows/ci.yml) |
 
 - **오피스 문서를 한 앱에서**: macOS, Windows, Linux에서 docx, hwp, hwpx, xlsx, xls, csv, pptx, ppt, pdf, Markdown을 다룹니다.
 - **원본 보존 저장**: 바꾼 부분만 저장하므로 나머지는 원래 파일 그대로 남습니다.

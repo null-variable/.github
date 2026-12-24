@@ -93,14 +93,18 @@ Gridly is a desktop database manager built with Tauri 2 (Rust) and React. Postgr
 
 React2AP (React To AudioPlugin) lets you write an audio plugin UI in React and ship it as VST3, Audio Unit or CLAP.
 
-| Repository | Language | Role |
-|---|---|---|
-| [`React2AP`](https://github.com/null-variable/React2AP) | TypeScript | JS SDK (`@react2ap/sdk`), CLI and templates |
-| [`React2AP-core`](https://github.com/null-variable/React2AP-core) | C++ | Engine: plugin formats, core DSP blocks and WebView bridge |
+| Repository | Language | Role | CI |
+|---|---|---|---|
+| [`React2AP`](https://github.com/null-variable/React2AP) | TypeScript | JS SDK (`@react2ap/sdk`), CLI and templates | [![ci](https://github.com/null-variable/React2AP/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/React2AP/actions/workflows/ci.yml) |
+| [`React2AP-core`](https://github.com/null-variable/React2AP-core) | C++ | Engine: plugin formats, core DSP blocks and WebView bridge | [![ci](https://github.com/null-variable/React2AP-core/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/React2AP-core/actions/workflows/ci.yml) |
 
 ### null-term
 
 null-term is a GPU-native, AI-ready terminal built with [GPUI](https://www.gpui.rs) in Rust.
+
+| Repository | Language | Role | CI |
+|---|---|---|---|
+| [`null-term`](https://github.com/null-variable/null-term) | Rust | Desktop app: terminal, agent workspace and MCP server | [![ci](https://github.com/null-variable/null-term/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/null-term/actions/workflows/ci.yml) |
 
 - **Fast and light**: renders straight to the GPU, with no WebView or Electron.
 - **Agent workspace**: runs CLI agents (Claude Code, Codex, Gemini, …) in panes, tracks their state and notifies you when they need you.
@@ -110,6 +114,10 @@ null-term is a GPU-native, AI-ready terminal built with [GPUI](https://www.gpui.
 ### docs-binder
 
 docs-binder is a fast, cross-platform document app built with [GPUI](https://www.gpui.rs) in Rust.
+
+| Repository | Language | Role | CI |
+|---|---|---|---|
+| [`docs-binder`](https://github.com/null-variable/docs-binder) | Rust | Desktop app: document editing, format codecs and MCP server | [![ci](https://github.com/null-variable/docs-binder/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/docs-binder/actions/workflows/ci.yml) |
 
 - **One app for office documents**: docx, hwp, hwpx, xlsx, xls, csv, pptx, ppt, pdf and Markdown on macOS, Windows and Linux.
 - **Faithful round-trip**: saves only what you changed, so the rest of the file stays as it was.
