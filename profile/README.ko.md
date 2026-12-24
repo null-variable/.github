@@ -46,7 +46,7 @@ nginx의 라우팅 의미를 그대로 가져오고, 설정은 파일 대신 API
 
 | 저장소 | 언어 | 역할 | CI |
 |---|---|---|---|
-| [`proxelo`](https://github.com/null-variable/proxelo) | Go | 컨트롤 플레인: REST API, 웹 UI, SQLite, ACME, 스냅샷 컴파일러 | [![ci](https://github.com/null-variable/proxelo/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/proxelo/actions/workflows/ci.yml) |
+| [`proxelo`](https://github.com/null-variable/proxelo) | Go · TypeScript | 컨트롤 플레인: REST API, 웹 UI, SQLite, ACME, 스냅샷 컴파일러 | [![ci](https://github.com/null-variable/proxelo/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/proxelo/actions/workflows/ci.yml) |
 | [`proxelo-proxy`](https://github.com/null-variable/proxelo-proxy) | Rust | 데이터 플레인: 활성 스냅샷으로 HTTP/1.1, HTTP/2, TLS, 프록시 처리 | [![ci](https://github.com/null-variable/proxelo-proxy/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/proxelo-proxy/actions/workflows/ci.yml) |
 | [`proxelo-api`](https://github.com/null-variable/proxelo-api) | Protobuf | 두 프로세스가 공유하는 스냅샷·배포 프로토콜 | [![ci](https://github.com/null-variable/proxelo-api/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/proxelo-api/actions/workflows/ci.yml) |
 

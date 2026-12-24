@@ -23,7 +23,7 @@ null-variable へのコントリビュートありがとうございます。こ
 
 | プロジェクト | リポジトリ | 通過が必要なチェック |
 |---|---|---|
-| Proxelo | [`proxelo`](https://github.com/null-variable/proxelo) (Go) | `gofmt -l .` の出力なし、`go vet ./...`、`go test -race ./...` |
+| Proxelo | [`proxelo`](https://github.com/null-variable/proxelo) (Go · TypeScript) | `gofmt -l .` の出力なし、`go vet ./...`、`go test -race ./...` |
 | Proxelo | [`proxelo-proxy`](https://github.com/null-variable/proxelo-proxy) (Rust) | `cargo fmt --all --check`、`cargo clippy --workspace --all-targets -- -D warnings`、`cargo test --workspace` |
 | Proxelo | [`proxelo-api`](https://github.com/null-variable/proxelo-api) (Protobuf) | `buf lint`、`buf breaking`、`buf generate` 後に `gen/go` をコミット、`go build ./...`、`go vet ./...`、`rust` で `cargo fmt --check`、`cargo clippy --all-targets -- -D warnings`、`cargo build` |
 | Gridly | [`gridly`](https://github.com/null-variable/gridly) (Rust · TypeScript) | `npm run typecheck`、`src-tauri` で `cargo test --workspace` |

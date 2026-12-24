@@ -23,7 +23,7 @@
 
 | 项目 | 仓库 | 必须通过的检查 |
 |---|---|---|
-| Proxelo | [`proxelo`](https://github.com/null-variable/proxelo) (Go) | `gofmt -l .` 无输出、`go vet ./...`、`go test -race ./...` |
+| Proxelo | [`proxelo`](https://github.com/null-variable/proxelo) (Go · TypeScript) | `gofmt -l .` 无输出、`go vet ./...`、`go test -race ./...` |
 | Proxelo | [`proxelo-proxy`](https://github.com/null-variable/proxelo-proxy) (Rust) | `cargo fmt --all --check`、`cargo clippy --workspace --all-targets -- -D warnings`、`cargo test --workspace` |
 | Proxelo | [`proxelo-api`](https://github.com/null-variable/proxelo-api) (Protobuf) | `buf lint`、`buf breaking`，执行 `buf generate` 后提交 `gen/go`，`go build ./...`、`go vet ./...`，在 `rust` 中执行 `cargo fmt --check`、`cargo clippy --all-targets -- -D warnings`、`cargo build` |
 | Gridly | [`gridly`](https://github.com/null-variable/gridly) (Rust · TypeScript) | `npm run typecheck`、在 `src-tauri` 中执行 `cargo test --workspace` |

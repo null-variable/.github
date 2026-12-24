@@ -46,7 +46,7 @@ Proxelo 保留 nginx 的路由语义，用 API 取代配置文件，并在每次
 
 | 仓库 | 语言 | 职责 | CI |
 |---|---|---|---|
-| [`proxelo`](https://github.com/null-variable/proxelo) | Go | 控制平面：REST API、Web UI、SQLite、ACME、快照编译器 | [![ci](https://github.com/null-variable/proxelo/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/proxelo/actions/workflows/ci.yml) |
+| [`proxelo`](https://github.com/null-variable/proxelo) | Go · TypeScript | 控制平面：REST API、Web UI、SQLite、ACME、快照编译器 | [![ci](https://github.com/null-variable/proxelo/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/proxelo/actions/workflows/ci.yml) |
 | [`proxelo-proxy`](https://github.com/null-variable/proxelo-proxy) | Rust | 数据平面：基于当前快照处理 HTTP/1.1、HTTP/2、TLS 和代理 | [![ci](https://github.com/null-variable/proxelo-proxy/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/proxelo-proxy/actions/workflows/ci.yml) |
 | [`proxelo-api`](https://github.com/null-variable/proxelo-api) | Protobuf | 两个进程共享的快照与分发协议 | [![ci](https://github.com/null-variable/proxelo-api/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/proxelo-api/actions/workflows/ci.yml) |
 

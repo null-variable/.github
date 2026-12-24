@@ -46,7 +46,7 @@ Proxelo keeps nginx routing semantics, replaces config files with an API, and si
 
 | Repository | Language | Role | CI |
 |---|---|---|---|
-| [`proxelo`](https://github.com/null-variable/proxelo) | Go | Control plane: REST API, web UI, SQLite, ACME, snapshot compiler | [![ci](https://github.com/null-variable/proxelo/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/proxelo/actions/workflows/ci.yml) |
+| [`proxelo`](https://github.com/null-variable/proxelo) | Go · TypeScript | Control plane: REST API, web UI, SQLite, ACME, snapshot compiler | [![ci](https://github.com/null-variable/proxelo/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/proxelo/actions/workflows/ci.yml) |
 | [`proxelo-proxy`](https://github.com/null-variable/proxelo-proxy) | Rust | Data plane: HTTP/1.1, HTTP/2, TLS, proxying from the active snapshot | [![ci](https://github.com/null-variable/proxelo-proxy/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/proxelo-proxy/actions/workflows/ci.yml) |
 | [`proxelo-api`](https://github.com/null-variable/proxelo-api) | Protobuf | Snapshot and distribution protocol shared by both | [![ci](https://github.com/null-variable/proxelo-api/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/proxelo-api/actions/workflows/ci.yml) |
 

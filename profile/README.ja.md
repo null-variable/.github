@@ -46,7 +46,7 @@ nginx のルーティングの意味をそのまま引き継ぎ、設定ファ�
 
 | リポジトリ | 言語 | 役割 | CI |
 |---|---|---|---|
-| [`proxelo`](https://github.com/null-variable/proxelo) | Go | コントロールプレーン：REST API、Web UI、SQLite、ACME、スナップショットコンパイラ | [![ci](https://github.com/null-variable/proxelo/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/proxelo/actions/workflows/ci.yml) |
+| [`proxelo`](https://github.com/null-variable/proxelo) | Go · TypeScript | コントロールプレーン：REST API、Web UI、SQLite、ACME、スナップショットコンパイラ | [![ci](https://github.com/null-variable/proxelo/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/proxelo/actions/workflows/ci.yml) |
 | [`proxelo-proxy`](https://github.com/null-variable/proxelo-proxy) | Rust | データプレーン：有効なスナップショットで HTTP/1.1、HTTP/2、TLS、プロキシを処理 | [![ci](https://github.com/null-variable/proxelo-proxy/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/proxelo-proxy/actions/workflows/ci.yml) |
 | [`proxelo-api`](https://github.com/null-variable/proxelo-api) | Protobuf | 両プロセスが共有するスナップショットと配信のプロトコル | [![ci](https://github.com/null-variable/proxelo-api/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/proxelo-api/actions/workflows/ci.yml) |
 

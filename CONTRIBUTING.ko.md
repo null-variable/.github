@@ -23,7 +23,7 @@ null-variable에 기여해 주셔서 고맙습니다. 이 문서는 조직 안�
 
 | 프로젝트 | 저장소 | 통과해야 하는 검사 |
 |---|---|---|
-| Proxelo | [`proxelo`](https://github.com/null-variable/proxelo) (Go) | `gofmt -l .` 결과 없음, `go vet ./...`, `go test -race ./...` |
+| Proxelo | [`proxelo`](https://github.com/null-variable/proxelo) (Go · TypeScript) | `gofmt -l .` 결과 없음, `go vet ./...`, `go test -race ./...` |
 | Proxelo | [`proxelo-proxy`](https://github.com/null-variable/proxelo-proxy) (Rust) | `cargo fmt --all --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace` |
 | Proxelo | [`proxelo-api`](https://github.com/null-variable/proxelo-api) (Protobuf) | `buf lint`, `buf breaking`, `buf generate` 후 `gen/go` 커밋, `go build ./...`, `go vet ./...`, `rust`에서 `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo build` |
 | Gridly | [`gridly`](https://github.com/null-variable/gridly) (Rust · TypeScript) | `npm run typecheck`, `src-tauri`에서 `cargo test --workspace` |

@@ -23,7 +23,7 @@ Thank you for contributing to null-variable. This guide applies to every reposit
 
 | Project | Repository | Checks that must pass |
 |---|---|---|
-| Proxelo | [`proxelo`](https://github.com/null-variable/proxelo) (Go) | `gofmt -l .` prints nothing, `go vet ./...`, `go test -race ./...` |
+| Proxelo | [`proxelo`](https://github.com/null-variable/proxelo) (Go · TypeScript) | `gofmt -l .` prints nothing, `go vet ./...`, `go test -race ./...` |
 | Proxelo | [`proxelo-proxy`](https://github.com/null-variable/proxelo-proxy) (Rust) | `cargo fmt --all --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace` |
 | Proxelo | [`proxelo-api`](https://github.com/null-variable/proxelo-api) (Protobuf) | `buf lint`, `buf breaking`, commit `gen/go` after `buf generate`, `go build ./...`, `go vet ./...`; in `rust`: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo build` |
 | Gridly | [`gridly`](https://github.com/null-variable/gridly) (Rust · TypeScript) | `npm run typecheck`, `cargo test --workspace` in `src-tauri` |
