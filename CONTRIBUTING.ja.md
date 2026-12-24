@@ -24,12 +24,13 @@ null-variable へのコントリビュートありがとうございます。こ
 | プロジェクト | リポジトリ | 通過が必要なチェック |
 |---|---|---|
 | Proxelo | [`proxelo`](https://github.com/null-variable/proxelo) (Go) | `gofmt -l .` の出力なし、`go vet ./...`、`go test -race ./...` |
-| Proxelo | [`proxelo-proxy`](https://github.com/null-variable/proxelo-proxy) (Rust) | `cargo fmt --check`、`cargo clippy -- -D warnings`、`cargo test` |
-| Proxelo | [`proxelo-api`](https://github.com/null-variable/proxelo-api) (Protobuf) | `buf lint`、`buf breaking`、`buf generate` 後に `gen/go` をコミット |
+| Proxelo | [`proxelo-proxy`](https://github.com/null-variable/proxelo-proxy) (Rust) | `cargo fmt --all --check`、`cargo clippy --workspace --all-targets -- -D warnings`、`cargo test --workspace` |
+| Proxelo | [`proxelo-api`](https://github.com/null-variable/proxelo-api) (Protobuf) | `buf lint`、`buf breaking`、`buf generate` 後に `gen/go` をコミット、`go build ./...`、`go vet ./...`、`rust` で `cargo fmt --check`、`cargo clippy --all-targets -- -D warnings`、`cargo build` |
 | Gridly | [`gridly`](https://github.com/null-variable/gridly) (Rust · TypeScript) | `npm run typecheck`、`src-tauri` で `cargo test --workspace` |
 | null-term | [`null-term`](https://github.com/null-variable/null-term) (Rust) | `cargo fmt --all --check`、`cargo fmt --manifest-path fuzz/Cargo.toml --check`、`cargo clippy --workspace --all-targets --locked -- -D warnings`、`cargo test --workspace --locked` |
 | docs-binder | [`docs-binder`](https://github.com/null-variable/docs-binder) (Rust) | `cargo fmt --all --check`、`cargo clippy --workspace --all-targets --locked -- -D warnings`、`cargo test --workspace --locked`、`cargo deny check licenses bans sources` |
 | React2AP | [`React2AP-core`](https://github.com/null-variable/React2AP-core) (C++) | `release`、`asan`、`tsan` の各プリセットで `cmake --preset <preset>`、`cmake --build --preset <preset>`、`ctest --test-dir build/<preset> --output-on-failure` |
+| React2AP | [`React2AP`](https://github.com/null-variable/React2AP) (TypeScript) | `React2AP-core` を同じ親フォルダーにチェックアウトし、`release` プリセットで `react2ap_runner` ターゲットをビルドしてから `bun install --frozen-lockfile`、`bun run check`、`bun run test` |
 
 新しいプロジェクトを公開したら、この表に行を追加します。
 
