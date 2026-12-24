@@ -83,11 +83,29 @@ Gridly is a desktop database manager built with Tauri 2 (Rust) and React. Postgr
 |---|---|---|
 | [`gridly`](https://github.com/null-variable/gridly) | Rust · TypeScript | Desktop app: `gridly-core` driver crate and React frontend |
 
+<details>
+<summary>Architecture and features</summary>
+
+```mermaid
+flowchart LR
+  ui[React UI] -->|Tauri commands| app[gridly · Tauri app]
+  app --> manager
+  subgraph core[gridly-core · Rust]
+    manager[connection manager] --> driver[Driver trait] --> pgd[PostgreSQL driver]
+    manager --> store[(SQLite: profiles, history)]
+    manager --> secrets[secrets]
+  end
+  secrets --> keyring[(OS keyring)]
+  pgd --> pg[(PostgreSQL)]
+```
+
 - **Schema tree**: databases, schemas, tables, views, materialized views, functions and sequences, down to columns, indexes and constraints.
 - **SQL editor**: CodeMirror with PostgreSQL highlighting and completion, run all or only the selection, multi-statement scripts and server notices.
 - **Large results**: server-side cursor fetches 100 rows at a time as you scroll; cancel a running query and keep the connection.
 - **Clear errors**: SQLSTATE, detail and hint, with the error position underlined in the editor.
 - **Safe credentials**: passwords live only in the OS keyring; query history stays in a local SQLite database.
+
+</details>
 
 ### React2AP
 
@@ -97,6 +115,28 @@ React2AP (React To AudioPlugin) lets you write an audio plugin UI in React and s
 |---|---|---|---|
 | [`React2AP`](https://github.com/null-variable/React2AP) | TypeScript | JS SDK (`@react2ap/sdk`), CLI and templates | [![ci](https://github.com/null-variable/React2AP/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/React2AP/actions/workflows/ci.yml) |
 | [`React2AP-core`](https://github.com/null-variable/React2AP-core) | C++ | Engine: plugin formats, core DSP blocks and WebView bridge | [![ci](https://github.com/null-variable/React2AP-core/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/React2AP-core/actions/workflows/ci.yml) |
+
+<details>
+<summary>Architecture and features</summary>
+
+```mermaid
+flowchart LR
+  config[plugin.config.ts] --> cli[react2ap CLI]
+  screen[React screen] --> cli
+  engine[React2AP-core · prebuilt C++ engine] --> cli
+  cli -->|graph.json + screen + engine| bundle
+  subgraph bundle[plugin bundle]
+    web[WebView screen] <-->|bridge| audio[audio engine]
+  end
+  bundle --> daw([DAW: CLAP · VST3 · AU · AUv3])
+```
+
+- **Declared in TypeScript**: parameters and the audio graph live in `plugin.config.ts`; the CLI checks them and compiles them to `graph.json`.
+- **No C++ to write**: the prebuilt engine runs the graph, with 50+ blocks such as filters, EQ, dynamics, reverb, oscillators and a sampler.
+- **One CLI**: `react2ap dev` for a live preview, `test` for sound, latency and state checks, `build` for CLAP, VST3, AU and AUv3 bundles.
+- **Current limit**: the WebView screen works on macOS only so far.
+
+</details>
 
 ### null-term
 
@@ -111,6 +151,34 @@ null-term is a GPU-native, AI-ready terminal built with [GPUI](https://www.gpui.
 - **Built-in MCP server**: agents can read panes and run commands under your permission policy.
 - **Remote and files**: SSH and Teleport hosts and an SFTP and FTP/FTPS file panel in one app.
 
+<details>
+<summary>Architecture and features</summary>
+
+```mermaid
+flowchart LR
+  subgraph gui[GUI process · GPUI]
+    window[windows, tabs, panes] --> view[terminal_view]
+  end
+  view <-->|local socket · mux_protocol| mux
+  subgraph server[mux process]
+    mux[sessions] --> term[term · terminal state]
+    mux --> pty[pty]
+  end
+  pty --> programs([shells · ssh · CLI agents])
+```
+
+**Works today**
+
+- Sessions live in a separate mux process and survive up to 60 seconds without a GUI, so a restarted GUI can attach again.
+- Tabs, panes, multiple windows, scrollback search, themes and a command palette.
+- SSH hosts from the settings and `~/.ssh/config`.
+
+**In development**
+
+- MCP server, Agent Panel, agent status, file panel (SFTP, FTP), Teleport and port forwarding.
+
+</details>
+
 ### docs-binder
 
 docs-binder is a fast, cross-platform document app built with [GPUI](https://www.gpui.rs) in Rust.
@@ -123,6 +191,36 @@ docs-binder is a fast, cross-platform document app built with [GPUI](https://www
 - **Faithful round-trip**: saves only what you changed, so the rest of the file stays as it was.
 - **AI through MCP**: MCP clients can read, search and edit open documents, and every AI change is a suggestion you apply or ignore.
 - **Protected documents**: an optional self-hosted server can make certain documents open only through your organization.
+
+<details>
+<summary>Architecture and features</summary>
+
+```mermaid
+flowchart LR
+  user([user]) --> workspace[workspace · GPUI]
+  ai([MCP client]) --> mcp[mcp-server]
+  workspace --> commands
+  mcp --> commands[commands]
+  commands --> engine[engine · undo, change sets] --> model[document model]
+  commands --> codecs[codecs · docx, hwpx]
+  codecs --> model
+  workspace --> sheets[codec-xlsx · calc]
+  workspace --> pdf[codec-pdf · pdfium]
+  workspace --> draw[layout · raster]
+```
+
+**Works today**
+
+- Edits docx and hwpx, and saves by rewriting only the paragraphs that changed.
+- Opens xlsx workbooks as a grid, calculates formulas and saves changed cells. Views pdf files.
+- MCP tools read and edit docx and hwpx, and can propose change sets to review.
+- Recovers unsaved changes after a crash.
+
+**In development**
+
+- hwp, xls, csv, pptx, ppt and Markdown, and the server for protected documents.
+
+</details>
 
 ## Contributing
 

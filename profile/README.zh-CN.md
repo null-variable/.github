@@ -51,7 +51,21 @@ Proxelo 保留 nginx 的路由语义，用 API 取代配置文件，并在每次
 | [`proxelo-api`](https://github.com/null-variable/proxelo-api) | Protobuf | 两个进程共享的快照与分发协议 | [![ci](https://github.com/null-variable/proxelo-api/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/proxelo-api/actions/workflows/ci.yml) |
 
 <details>
-<summary>主要特性</summary>
+<summary>架构与主要特性</summary>
+
+```mermaid
+flowchart LR
+  user([API / Web UI]) -->|REST| control
+  subgraph control[proxelo · Go]
+    store[(SQLite)] --> compile[compile → snapshot]
+    sim[dry-load / simulate]
+  end
+  compile -->|gRPC DistributionService.Sync| proxy
+  subgraph proxy[proxelo-proxy · Rust]
+    lkg[(last-known-good)] --> serve[HTTP/1.1 · HTTP/2 · TLS]
+  end
+  clients([clients]) --> serve --> upstreams([upstreams])
+```
 
 - **nginx 语义，无需配置文件**：站点和路由遵循 nginx 的 `server_name` 与 `location` 匹配顺序，支持 `rewrite`、`try_files`、`error_page` 和 `log_format`。
 - **以修订版本代替重载**：每次变更都会编译为一个修订版本，并且只有在代理引擎 dry-load 成功后才会保存。可以用 `POST /api/v1/simulate` 在应用前查看请求的去向。
@@ -69,11 +83,29 @@ Gridly 是用 Tauri 2（Rust）和 React 构建的桌面数据库管理工具。
 |---|---|---|
 | [`gridly`](https://github.com/null-variable/gridly) | Rust · TypeScript | 桌面应用：`gridly-core` 驱动 crate 与 React 前端 |
 
+<details>
+<summary>架构与主要特性</summary>
+
+```mermaid
+flowchart LR
+  ui[React UI] -->|Tauri commands| app[gridly · Tauri app]
+  app --> manager
+  subgraph core[gridly-core · Rust]
+    manager[connection manager] --> driver[Driver trait] --> pgd[PostgreSQL driver]
+    manager --> store[(SQLite: profiles, history)]
+    manager --> secrets[secrets]
+  end
+  secrets --> keyring[(OS keyring)]
+  pgd --> pg[(PostgreSQL)]
+```
+
 - **结构树**：数据库、模式、表、视图、物化视图、函数、序列，直到列、索引和约束。
 - **SQL 编辑器**：基于 CodeMirror 的 PostgreSQL 语法高亮与自动补全，可执行全部或仅执行选中部分，支持多语句脚本并显示服务器通知。
 - **轻松处理大结果集**：通过服务器端游标随滚动每次获取 100 行；取消正在执行的查询后仍可复用连接。
 - **清晰的错误信息**：显示 SQLSTATE、详情和提示，并在编辑器中用下划线标出错误位置。
 - **安全的凭据**：密码只保存在操作系统密钥环（keyring）中，查询历史保存在本地 SQLite。
+
+</details>
 
 ### React2AP
 
@@ -83,6 +115,28 @@ React2AP（React To AudioPlugin）让你用 React 编写音频插件界面，并
 |---|---|---|---|
 | [`React2AP`](https://github.com/null-variable/React2AP) | TypeScript | JS SDK（`@react2ap/sdk`）、CLI 和模板 | [![ci](https://github.com/null-variable/React2AP/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/React2AP/actions/workflows/ci.yml) |
 | [`React2AP-core`](https://github.com/null-variable/React2AP-core) | C++ | 引擎：插件格式、核心 DSP 模块和 WebView 桥接 | [![ci](https://github.com/null-variable/React2AP-core/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/React2AP-core/actions/workflows/ci.yml) |
+
+<details>
+<summary>架构与主要特性</summary>
+
+```mermaid
+flowchart LR
+  config[plugin.config.ts] --> cli[react2ap CLI]
+  screen[React screen] --> cli
+  engine[React2AP-core · prebuilt C++ engine] --> cli
+  cli -->|graph.json + screen + engine| bundle
+  subgraph bundle[plugin bundle]
+    web[WebView screen] <-->|bridge| audio[audio engine]
+  end
+  bundle --> daw([DAW: CLAP · VST3 · AU · AUv3])
+```
+
+- **用 TypeScript 声明**：在 `plugin.config.ts` 中编写参数和音频图，CLI 会检查并编译为 `graph.json`。
+- **无需编写 C++**：预构建引擎运行音频图，提供滤波器、EQ、动态处理、混响、振荡器、采样器等 50 多个模块。
+- **一个 CLI**：`react2ap dev` 实时预览，`test` 检查声音、延迟和状态，`build` 生成 CLAP、VST3、AU 和 AUv3 插件包。
+- **当前限制**：WebView 界面目前仅支持 macOS。
+
+</details>
 
 ### null-term
 
@@ -97,6 +151,34 @@ null-term 是用 Rust 和 [GPUI](https://www.gpui.rs) 构建的 GPU 原生、面
 - **内置 MCP 服务器**：智能体可以在你的权限策略范围内读取窗格并执行命令。
 - **远程与文件**：在一个应用中使用 SSH、Teleport 主机以及 SFTP、FTP/FTPS 文件面板。
 
+<details>
+<summary>架构与主要特性</summary>
+
+```mermaid
+flowchart LR
+  subgraph gui[GUI process · GPUI]
+    window[windows, tabs, panes] --> view[terminal_view]
+  end
+  view <-->|local socket · mux_protocol| mux
+  subgraph server[mux process]
+    mux[sessions] --> term[term · terminal state]
+    mux --> pty[pty]
+  end
+  pty --> programs([shells · ssh · CLI agents])
+```
+
+**目前可用**
+
+- 会话位于独立的 mux 进程中，没有 GUI 时最多保留 60 秒，重新启动的 GUI 可以再次连接。
+- 标签页、窗格、多窗口、回滚搜索、主题和命令面板。
+- 连接设置和 `~/.ssh/config` 中的 SSH 主机。
+
+**开发中**
+
+- MCP 服务器、Agent Panel、智能体状态、文件面板（SFTP、FTP）、Teleport 和端口转发。
+
+</details>
+
 ### docs-binder
 
 docs-binder 是用 Rust 和 [GPUI](https://www.gpui.rs) 构建的快速跨平台文档应用。
@@ -109,6 +191,36 @@ docs-binder 是用 Rust 和 [GPUI](https://www.gpui.rs) 构建的快速跨平台
 - **保真保存**：只保存你修改过的部分，文件的其余内容保持原样。
 - **通过 MCP 接入 AI**：MCP 客户端可以读取、搜索和编辑已打开的文档，AI 的每一处修改都是可以应用或忽略的建议。
 - **受保护的文档**：可选的自托管服务器可以让特定文档只能在你的组织内打开。
+
+<details>
+<summary>架构与主要特性</summary>
+
+```mermaid
+flowchart LR
+  user([user]) --> workspace[workspace · GPUI]
+  ai([MCP client]) --> mcp[mcp-server]
+  workspace --> commands
+  mcp --> commands[commands]
+  commands --> engine[engine · undo, change sets] --> model[document model]
+  commands --> codecs[codecs · docx, hwpx]
+  codecs --> model
+  workspace --> sheets[codec-xlsx · calc]
+  workspace --> pdf[codec-pdf · pdfium]
+  workspace --> draw[layout · raster]
+```
+
+**目前可用**
+
+- 编辑 docx 和 hwpx，保存时只重写修改过的段落。
+- 以表格形式打开 xlsx，计算公式并保存修改过的单元格。可查看 pdf。
+- MCP 工具可读取和编辑 docx 与 hwpx，并可提出供审阅的变更集。
+- 崩溃后恢复未保存的更改。
+
+**开发中**
+
+- hwp、xls、csv、pptx、ppt 和 Markdown 支持，以及用于受保护文档的服务器。
+
+</details>
 
 ## 参与贡献
 

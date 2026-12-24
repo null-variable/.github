@@ -51,7 +51,21 @@ nginx의 라우팅 의미를 그대로 가져오고, 설정은 파일 대신 API
 | [`proxelo-api`](https://github.com/null-variable/proxelo-api) | Protobuf | 두 프로세스가 공유하는 스냅샷·배포 프로토콜 | [![ci](https://github.com/null-variable/proxelo-api/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/proxelo-api/actions/workflows/ci.yml) |
 
 <details>
-<summary>주요 기능</summary>
+<summary>아키텍처와 주요 기능</summary>
+
+```mermaid
+flowchart LR
+  user([API / Web UI]) -->|REST| control
+  subgraph control[proxelo · Go]
+    store[(SQLite)] --> compile[compile → snapshot]
+    sim[dry-load / simulate]
+  end
+  compile -->|gRPC DistributionService.Sync| proxy
+  subgraph proxy[proxelo-proxy · Rust]
+    lkg[(last-known-good)] --> serve[HTTP/1.1 · HTTP/2 · TLS]
+  end
+  clients([clients]) --> serve --> upstreams([upstreams])
+```
 
 - **nginx 규칙, 설정 파일 없음**: 사이트와 라우트는 nginx의 `server_name`·`location` 순서를 따르고, `rewrite`, `try_files`, `error_page`, `log_format`을 지원합니다.
 - **리로드 대신 리비전**: 모든 변경은 리비전으로 컴파일되고, 프록시 엔진으로 dry-load한 뒤에만 저장됩니다. `POST /api/v1/simulate`로 요청이 어디로 가는지 적용 전에 확인할 수 있습니다.
@@ -69,11 +83,29 @@ Tauri 2(Rust)와 React로 만든 데스크톱 DB 매니저입니다. 1차 지원
 |---|---|---|
 | [`gridly`](https://github.com/null-variable/gridly) | Rust · TypeScript | 데스크톱 앱: `gridly-core` 드라이버 크레이트와 React 프론트엔드 |
 
+<details>
+<summary>아키텍처와 주요 기능</summary>
+
+```mermaid
+flowchart LR
+  ui[React UI] -->|Tauri commands| app[gridly · Tauri app]
+  app --> manager
+  subgraph core[gridly-core · Rust]
+    manager[connection manager] --> driver[Driver trait] --> pgd[PostgreSQL driver]
+    manager --> store[(SQLite: profiles, history)]
+    manager --> secrets[secrets]
+  end
+  secrets --> keyring[(OS keyring)]
+  pgd --> pg[(PostgreSQL)]
+```
+
 - **스키마 트리**: 데이터베이스, 스키마, 테이블, 뷰, 구체화 뷰, 함수, 시퀀스부터 컬럼, 인덱스, 제약조건까지.
 - **SQL 편집기**: CodeMirror 기반 PostgreSQL 문법 강조·자동완성, 전체 또는 선택 영역 실행, 여러 문장 스크립트와 서버 알림 표시.
 - **큰 결과도 가볍게**: 서버 쪽 커서로 스크롤할 때마다 100행씩 가져오고, 실행 중인 쿼리를 취소해도 연결을 재사용합니다.
 - **읽기 쉬운 오류**: SQLSTATE, 상세, 힌트를 보여 주고 오류 위치를 편집기에 밑줄로 표시합니다.
 - **안전한 자격 증명**: 비밀번호는 OS 보안 저장소(keyring)에만 두고, 쿼리 기록은 로컬 SQLite에 저장합니다.
+
+</details>
 
 ### React2AP
 
@@ -83,6 +115,28 @@ React2AP(React To AudioPlugin)는 오디오 플러그인 UI를 React로 작성�
 |---|---|---|---|
 | [`React2AP`](https://github.com/null-variable/React2AP) | TypeScript | JS SDK(`@react2ap/sdk`), CLI, 템플릿 | [![ci](https://github.com/null-variable/React2AP/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/React2AP/actions/workflows/ci.yml) |
 | [`React2AP-core`](https://github.com/null-variable/React2AP-core) | C++ | 엔진: 플러그인 포맷, 코어 DSP 블록, WebView 브리지 | [![ci](https://github.com/null-variable/React2AP-core/actions/workflows/ci.yml/badge.svg)](https://github.com/null-variable/React2AP-core/actions/workflows/ci.yml) |
+
+<details>
+<summary>아키텍처와 주요 기능</summary>
+
+```mermaid
+flowchart LR
+  config[plugin.config.ts] --> cli[react2ap CLI]
+  screen[React screen] --> cli
+  engine[React2AP-core · prebuilt C++ engine] --> cli
+  cli -->|graph.json + screen + engine| bundle
+  subgraph bundle[plugin bundle]
+    web[WebView screen] <-->|bridge| audio[audio engine]
+  end
+  bundle --> daw([DAW: CLAP · VST3 · AU · AUv3])
+```
+
+- **TypeScript로 선언**: 파라미터와 오디오 그래프를 `plugin.config.ts`에 적으면 CLI가 검사하고 `graph.json`으로 컴파일합니다.
+- **C++ 작성 불필요**: 미리 빌드된 엔진이 그래프를 실행합니다. 필터, EQ, 다이내믹스, 리버브, 오실레이터, 샘플러 등 50개 이상의 블록이 있습니다.
+- **CLI 하나로**: `react2ap dev`로 실시간 미리보기, `test`로 소리·지연·상태 검사, `build`로 CLAP, VST3, AU, AUv3 번들을 만듭니다.
+- **현재 제한**: WebView 화면은 아직 macOS에서만 동작합니다.
+
+</details>
 
 ### null-term
 
@@ -97,6 +151,34 @@ React2AP(React To AudioPlugin)는 오디오 플러그인 UI를 React로 작성�
 - **내장 MCP 서버**: 에이전트가 사용자의 권한 정책 안에서 pane을 읽고 명령을 실행합니다.
 - **원격과 파일**: SSH·Teleport 호스트와 SFTP·FTP/FTPS 파일 패널을 한 앱에서 씁니다.
 
+<details>
+<summary>아키텍처와 주요 기능</summary>
+
+```mermaid
+flowchart LR
+  subgraph gui[GUI process · GPUI]
+    window[windows, tabs, panes] --> view[terminal_view]
+  end
+  view <-->|local socket · mux_protocol| mux
+  subgraph server[mux process]
+    mux[sessions] --> term[term · terminal state]
+    mux --> pty[pty]
+  end
+  pty --> programs([shells · ssh · CLI agents])
+```
+
+**지금 되는 것**
+
+- 세션이 별도 mux 프로세스에 있어 GUI가 없어도 60초까지 유지되고, 다시 켠 GUI가 이어서 연결합니다.
+- 탭, pane, 여러 창, 스크롤백 검색, 테마, 명령 팔레트.
+- 설정과 `~/.ssh/config`에 있는 SSH 호스트 접속.
+
+**개발 중**
+
+- MCP 서버, Agent Panel, 에이전트 상태 표시, 파일 패널(SFTP, FTP), Teleport, 포트 포워딩.
+
+</details>
+
 ### docs-binder
 
 [GPUI](https://www.gpui.rs)(Rust)로 만드는 빠른 크로스플랫폼 문서 앱입니다.
@@ -109,6 +191,36 @@ React2AP(React To AudioPlugin)는 오디오 플러그인 UI를 React로 작성�
 - **원본 보존 저장**: 바꾼 부분만 저장하므로 나머지는 원래 파일 그대로 남습니다.
 - **MCP로 AI 연동**: MCP 클라이언트가 열린 문서를 읽고, 검색하고, 편집합니다. AI의 모든 변경은 적용하거나 무시할 수 있는 제안입니다.
 - **보호 문서**: 선택형 자체 호스팅 서버로 특정 문서를 조직 안에서만 열리게 할 수 있습니다.
+
+<details>
+<summary>아키텍처와 주요 기능</summary>
+
+```mermaid
+flowchart LR
+  user([user]) --> workspace[workspace · GPUI]
+  ai([MCP client]) --> mcp[mcp-server]
+  workspace --> commands
+  mcp --> commands[commands]
+  commands --> engine[engine · undo, change sets] --> model[document model]
+  commands --> codecs[codecs · docx, hwpx]
+  codecs --> model
+  workspace --> sheets[codec-xlsx · calc]
+  workspace --> pdf[codec-pdf · pdfium]
+  workspace --> draw[layout · raster]
+```
+
+**지금 되는 것**
+
+- docx와 hwpx를 편집하고, 바뀐 문단만 다시 써서 저장합니다.
+- xlsx를 표로 열어 수식을 계산하고 바뀐 셀을 저장합니다. pdf는 볼 수 있습니다.
+- MCP 도구로 docx와 hwpx를 읽고 편집하며, 검토할 변경 묶음을 제안할 수 있습니다.
+- 비정상 종료 후 저장하지 않은 변경을 복구합니다.
+
+**개발 중**
+
+- hwp, xls, csv, pptx, ppt, Markdown 지원과 보호 문서용 서버.
+
+</details>
 
 ## 기여
 
